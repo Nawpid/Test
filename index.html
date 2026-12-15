@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Văn A – CV cá nhân</title>
+<meta name="description" content="CV online của Nguyễn Văn A: kỹ năng, kinh nghiệm và dự án.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#1b1f3b;--mute:#5d647f;--line:#dde2f0;--accent:#3a4fe0;--on-accent:#fff;--soft:#e4e8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1124;--card:#171b35;--ink:#e8eaf6;--mute:#9aa1c4;--line:#272c4f;--accent:#8c9bff;--on-accent:#0e1124;--soft:#222850}}
+:root[data-theme="dark"]{--bg:#0e1124;--card:#171b35;--ink:#e8eaf6;--mute:#9aa1c4;--line:#272c4f;--accent:#8c9bff;--on-accent:#0e1124;--soft:#222850}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 56px;display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:background .3s,border-color .3s}
+aside.card{position:sticky;top:24px}
+.avatar{width:88px;height:88px;border-radius:28px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:800 34px "Bricolage Grotesque",sans-serif;margin-bottom:18px;transform:rotate(-6deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1);cursor:pointer;border:0}
+.avatar:hover{transform:rotate(6deg) scale(1.06)}
+h1{font-size:2.15rem;font-weight:800;letter-spacing:-.02em}
+.role{min-height:1.7em;color:var(--mute);font-weight:500;margin:6px 0 20px}
+.role::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.contact{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;font-size:.95rem}
+.contact li{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}
+.contact span{color:var(--mute)}
+.contact a,.contact button{font:inherit;color:var(--ink);text-decoration:none;font-weight:500;background:none;border:0;padding:0;cursor:pointer;text-align:right;overflow-wrap:anywhere}
+.contact button:hover,.contact a:hover{color:var(--accent)}
+.btns{display:grid;gap:10px}
+.btn{font:700 .95rem "DM Sans",sans-serif;padding:12px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--accent)}
+main{display:grid;gap:28px}
+h2{font-size:1.5rem;font-weight:700;margin-bottom:16px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.head h2{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .85rem "DM Sans",sans-serif;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.about p{margin:0 0 12px;max-width:68ch}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.fact{background:var(--soft);border-radius:14px;padding:12px 18px;min-width:120px}
+.fact b{display:block;font:800 1.6rem "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.fact small{color:var(--mute)}
+.skills{display:grid;gap:16px}
+.skill[hidden],.proj[hidden]{display:none}
+.skill div{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
+.skill em{font-style:normal;color:var(--mute)}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--v)}
+details{border-left:3px solid var(--line);padding:2px 0 2px 20px;margin-bottom:14px;transition:border-color .2s}
+details[open]{border-color:var(--accent)}
+summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:1.1rem}
+summary small{color:var(--mute);font-weight:500}
+details ul{margin:10px 0 4px;padding-left:18px;color:var(--mute)}
+details li{margin-bottom:4px}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.proj{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+.proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.proj h3{font-size:1.1rem}
+.proj p{margin:0;color:var(--mute);font-size:.95rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.78rem;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:99px;font-weight:500}
+form{display:grid;gap:12px;max-width:520px}
+label{font-weight:500;font-size:.92rem}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:4px}
+input:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--soft)}
+.msg{min-height:1.4em;font-size:.9rem;color:var(--mute);margin:0}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}aside.card{position:static}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bar i{width:var(--v)}}
+@media print{body{background:#fff;color:#000}.btns,form,.chips,#toast,#contact{display:none!important}.wrap{display:block;padding:0}.card{border:0;padding:0 0 16px;break-inside:avoid}aside.card{position:static}.bar i{width:var(--v)!important}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <aside class="card" aria-label="Thông tin cá nhân">
+    <button class="avatar" id="avatar" aria-label="Đổi giao diện sáng/tối" title="Bấm để đổi giao diện">NA</button>
+    <h1>Nguyễn Văn A</h1>
+    <p class="role" id="role" aria-live="off"></p>
+    <ul class="contact">
+      <li><span>Email</span><button id="copyMail" data-mail="vana@example.com" title="Bấm để sao chép">vana@example.com</button></li>
+      <li><span>Điện thoại</span><a href="tel:+84900000000">0900 000 000</a></li>
+      <li><span>GitHub</span><a href="https://github.com/" target="_blank" rel="noopener">github.com/vana</a></li>
+      <li><span>Địa điểm</span><b style="font-weight:500">Hà Nội, Việt Nam</b></li>
+    </ul>
+    <div class="btns">
+      <button class="btn" id="print">Tải CV (PDF)</button>
+      <button class="btn ghost" id="theme">Đổi giao diện sáng/tối</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="card about" id="about">
+      <h2>Giới thiệu</h2>
+      <p>Mình là sinh viên năm cuối ngành Công nghệ thông tin, thích biến ý tưởng thành những trang web gọn gàng, dễ dùng và chạy nhanh trên cả điện thoại lẫn máy tính.</p>
+      <p>Mình đang tìm vị trí thực tập front-end để học làm việc nhóm và đưa sản phẩm đến người dùng thật.</p>
+      <div class="facts">
+        <div class="fact"><b data-count="12">0</b><small>dự án đã làm</small></div>
+        <div class="fact"><b data-count="3">0</b><small>năm tự học lập trình</small></div>
+        <div class="fact"><b data-count="4">0</b><small>cuộc thi đã tham gia</small></div>
+      </div>
+    </section>
+
+    <section class="card" id="skills">
+      <div class="head">
+        <h2>Kỹ năng</h2>
+        <div class="chips" data-filter="skill" role="group" aria-label="Lọc kỹ năng">
+          <button class="chip" data-f="all" aria-pressed="true">Tất cả</button>
+          <button class="chip" data-f="code" aria-pressed="false">Lập trình</button>
+          <button class="chip" data-f="design" aria-pressed="false">Thiết kế</button>
+          <button class="chip" data-f="lang" aria-pressed="false">Ngoại ngữ</button>
+        </div>
+      </div>
+      <div class="skills" id="skillList">
+        <div class="skill" data-cat="code"><div>HTML &amp; CSS <em>90%</em></div><span class="bar"><i style="--v:90%"></i></span></div>
+        <div class="skill" data-cat="code"><div>JavaScript <em>80%</em></div><span class="bar"><i style="--v:80%"></i></span></div>
+        <div class="skill" data-cat="code"><div>Git &amp; GitHub <em>75%</em></div><span class="bar"><i style="--v:75%"></i></span></div>
+        <div class="skill" data-cat="design"><div>Figma <em>70%</em></div><span class="bar"><i style="--v:70%"></i></span></div>
+        <div class="skill" data-cat="design"><div>Thiết kế giao diện <em>65%</em></div><span class="bar"><i style="--v:65%"></i></span></div>
+        <div class="skill" data-cat="lang"><div>Tiếng Anh (đọc tài liệu) <em>80%</em></div><span class="bar"><i style="--v:80%"></i></span></div>
+        <div class="skill" data-cat="lang"><div>Tiếng Anh (giao tiếp) <em>60%</em></div><span class="bar"><i style="--v:60%"></i></span></div>
+      </div>
+    </section>
+
+    <section class="card" id="exp">
+      <h2>Kinh nghiệm và học vấn</h2>
+      <details open>
+        <summary><h3>Thực tập sinh Front-end, Công ty ABC</h3><small>06/2026 – 09/2026</small></summary>
+        <ul><li>Xây dựng 5 trang giao diện responsive bằng HTML, CSS, JavaScript.</li><li>Giảm thời gian tải trang chủ từ 3,2 giây xuống 1,8 giây bằng cách nén ảnh.</li><li>Phối hợp với designer để chuyển bản Figma thành giao diện thật.</li></ul>
+      </details>
+      <details>
+        <summary><h3>Trưởng nhóm dự án web, CLB Lập trình</h3><small>2025 – nay</small></summary>
+        <ul><li>Dẫn dắt nhóm 4 bạn làm website quản lý hoạt động câu lạc bộ.</li><li>Tổ chức buổi chia sẻ về Git cho 30 thành viên mới.</li></ul>
+      </details>
+      <details>
+        <summary><h3>Đại học Công nghệ, ngành Công nghệ thông tin</h3><small>2022 – 2026</small></summary>
+        <ul><li>GPA 3.4/4.0.</li><li>Học bổng khuyến khích học tập 4 học kỳ.</li></ul>
+      </details>
+    </section>
+
+    <section class="card" id="projects">
+      <div class="head">
+        <h2>Dự án</h2>
+        <div class="chips" data-filter="proj" role="group" aria-label="Lọc dự án">
+          <button class="chip" data-f="all" aria-pressed="true">Tất cả</button>
+          <button class="chip" data-f="web" aria-pressed="false">Web</button>
+          <button class="chip" data-f="game" aria-pressed="false">Trò chơi</button>
+          <button class="chip" data-f="tool" aria-pressed="false">Công cụ</button>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="proj" data-cat="web"><h3>Website bán hàng mini</h3><p>Giỏ hàng, lọc sản phẩm và thanh toán thử, hoàn toàn bằng JavaScript thuần.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#">Xem demo</a></article>
+        <article class="proj" data-cat="game"><h3>Rắn săn mồi</h3><p>Trò chơi cổ điển trên canvas, lưu điểm cao nhất ngay trên trình duyệt.</p><div class="tags"><span>Canvas</span><span>JS</span></div><a href="#">Chơi thử</a></article>
+        <article class="proj" data-cat="tool"><h3>Bộ đếm Pomodoro</h3><p>Hẹn giờ học 25 phút, nghỉ 5 phút, có âm báo và thống kê theo ngày.</p><div class="tags"><span>JS</span><span>LocalStorage</span></div><a href="#">Dùng thử</a></article>
+        <article class="proj" data-cat="web"><h3>Blog cá nhân</h3><p>Giao diện sáng/tối, tìm bài viết theo từ khóa, đọc tốt trên điện thoại.</p><div class="tags"><span>HTML</span><span>CSS</span></div><a href="#">Xem demo</a></article>
+      </div>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Liên hệ</h2>
+      <form id="form" novalidate>
+        <label>Tên của bạn<input id="fname" autocomplete="name" required></label>
+        <label>Lời nhắn<textarea id="fmsg" rows="4" required></textarea></label>
+        <button class="btn" type="submit">Gửi qua email</button>
+        <p class="msg" id="fmsgOut" role="status"></p>
+      </form>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Thông báo nhỏ */
+  var toast=$("#toast"),tt;
+  function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2000)}
+
+  /* Giao diện sáng/tối (nhớ lựa chọn) */
+  var root=document.documentElement;
+  try{var saved=localStorage.getItem("cv-theme");if(saved)root.setAttribute("data-theme",saved)}catch(e){}
+  function toggleTheme(){
+    var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next=dark?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("cv-theme",next)}catch(e){}
+  }
+  $("#theme").addEventListener("click",toggleTheme);
+  $("#avatar").addEventListener("click",toggleTheme);
+
+  /* Hiệu ứng gõ chữ cho chức danh */
+  var roles=["Sinh viên Công nghệ thông tin","Front-end Developer (thực tập)","Người thích thiết kế giao diện"],ri=0,ci=0,del=false,roleEl=$("#role");
+  if(reduce){roleEl.textContent=roles[0]}else{
+    (function tick(){
+      var w=roles[ri];
+      ci+=del?-1:1;
+      roleEl.textContent=w.slice(0,ci);
+      var d=del?35:75;
+      if(!del&&ci===w.length){del=true;d=1600}
+      else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=350}
+      setTimeout(tick,d);
+    })();
+  }
+
+  /* Sao chép email */
+  $("#copyMail").addEventListener("click",function(){
+    var m=this.getAttribute("data-mail");
+    if(navigator.clipboard){navigator.clipboard.writeText(m).then(function(){say("Đã sao chép email")},function(){say("Không sao chép được, hãy chép thủ công")})}
+    else{say("Trình duyệt không hỗ trợ sao chép")}
+  });
+
+  /* In / lưu PDF */
+  $("#print").addEventListener("click",function(){$$("details").forEach(function(d){d.open=true});window.print()});
+
+  /* Bộ lọc kỹ năng và dự án */
+  $$(".chips").forEach(function(group){
+    var target=group.getAttribute("data-filter")==="skill"?$$(".skill"):$$(".proj");
+    group.addEventListener("click",function(e){
+      var b=e.target.closest(".chip");if(!b)return;
+      $$(".chip",group).forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+      var f=b.getAttribute("data-f");
+      target.forEach(function(el){el.hidden=!(f==="all"||el.getAttribute("data-cat")===f)});
+    });
+  });
+
+  /* Chỉ mở một mục kinh nghiệm tại một thời điểm */
+  var ds=$$("#exp details");
+  ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})});
+
+  /* Thanh kỹ năng và số đếm chạy khi cuộn tới */
+  function countUp(el){
+    var to=+el.getAttribute("data-count"),n=0;
+    if(reduce){el.textContent=to;return}
+    var t=setInterval(function(){n++;el.textContent=n;if(n>=to)clearInterval(t)},90);
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      en.target.classList.add("in");
+      $$("[data-count]",en.target).forEach(countUp);
+      io.unobserve(en.target);
+    })},{threshold:.25});
+    $$("#skills,#about").forEach(function(s){io.observe(s)});
+  }else{
+    $$("#skills").forEach(function(s){s.classList.add("in")});
+    $$("[data-count]").forEach(function(el){el.textContent=el.getAttribute("data-count")});
+  }
+
+  /* Form liên hệ: mở ứng dụng email của người gửi */
+  $("#form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=$("#fname").value.trim(),m=$("#fmsg").value.trim(),out=$("#fmsgOut");
+    if(!n||!m){out.textContent="Hãy điền cả tên và lời nhắn trước khi gửi.";return}
+    out.textContent="Đang mở ứng dụng email của bạn...";
+    window.location.href="mailto:"+$("#copyMail").getAttribute("data-mail")+"?subject="+encodeURIComponent("Liên hệ từ "+n)+"&body="+encodeURIComponent(m);
+  });
+})();
+</script>
+</body>
+</html>
